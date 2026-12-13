@@ -1,0 +1,67 @@
+{
+  "method": "Verifier agreement only",
+  "val": {
+    "metrics": {
+      "Qwen3.5": {
+        "macro_f1": 0.913221841526673,
+        "Goods": 0.9633173843700159,
+        "Transport": 0.96,
+        "Realty": 0.9085173501577287,
+        "Services": 0.8210526315789474
+      },
+      "Mean ensemble": {
+        "macro_f1": 0.9155164287638029,
+        "Goods": 0.9588607594936709,
+        "Transport": 0.9620253164556962,
+        "Realty": 0.9113924050632911,
+        "Services": 0.8297872340425532
+      },
+      "Verifier agreement only": {
+        "macro_f1": 0.9191998572929484,
+        "Goods": 0.9556962025316456,
+        "Transport": 0.9573901464713716,
+        "Realty": 0.930379746835443,
+        "Services": 0.8333333333333334
+      }
+    },
+    "reviewed_dialogs": 61,
+    "agreement_selection_checks": [
+      {
+        "model": "Verifier agreement only",
+        "baseline": "Qwen3.5",
+        "delta": 0.005978015766275435,
+        "ci_low": -0.007576619227566051,
+        "ci_high": 0.023113611820572772,
+        "fold_wins": 4,
+        "changed": 25,
+        "eligible": false
+      },
+      {
+        "model": "Verifier agreement only",
+        "baseline": "Mean ensemble",
+        "delta": 0.003683428529145494,
+        "ci_low": -0.006105479120604553,
+        "ci_high": 0.014824722844784276,
+        "fold_wins": 4,
+        "changed": 16,
+        "eligible": false
+      }
+    ]
+  },
+  "stepik": {
+    "macro_f1": 0.91964,
+    "source_notebook": "avito_qwen_extended_verify_a100.ipynb",
+    "source_cell": 1,
+    "source_notebook_sha256": "abfaaa2ef82f78f15a5a4e8da6dadd8573bfd9f51cd02daf4aeab7d126ad41c1"
+  },
+  "submission": {
+    "csv": "cp/avito_price_runs/verify_4984659c3df7/answer_verifier_agreement.csv",
+    "sha256": "9c766d8e6e7b33ec3c4b27a7c765d428496a5deaccb19b723a472dbf86125852",
+    "rows": 3349,
+    "reviewed_test": 45,
+    "changes_vs_mean": 18,
+    "changes_vs_anchor": 24,
+    "baseline_csv_verified": true,
+    "cache_only_replay_sha256_match": true
+  }
+}

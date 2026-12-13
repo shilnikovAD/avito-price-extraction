@@ -1,0 +1,71 @@
+{
+  "anchor": {
+    "path": "cp/avito_price_runs/full_20261211T181815Z",
+    "config_file": "cp/avito_price_runs/full_20261211T181815Z/run.json",
+    "parameters": {
+      "model": "Qwen/Qwen3.5-9B",
+      "mode": "full",
+      "seed": 42,
+      "train_dialogs": 11453,
+      "evaluation_dialogs": 3621,
+      "max_tokens": 1536,
+      "torch_kernels": true,
+      "train_batch": 1,
+      "grad_accum": 32,
+      "max_price_options": 25,
+      "epochs": 1,
+      "optimizer_steps": 358,
+      "learning_rate": 0.0001,
+      "peak_gpu_gib": 34.17
+    }
+  },
+  "ensemble": {
+    "path": "cp/avito_price_runs/multiseed_overnight_7421769ffaa9",
+    "config_file": "cp/avito_price_runs/multiseed_overnight_7421769ffaa9/config.json",
+    "parameters": {
+      "pipeline": "qwen-multiseed-v1",
+      "mode": "overnight",
+      "anchor_run": "full_20261211T181815Z",
+      "model": "Qwen/Qwen3.5-9B",
+      "seeds": [
+        123,
+        3407
+      ],
+      "lr": 0.0001,
+      "epochs": 1,
+      "train_batch": 1,
+      "grad_accum": 32,
+      "max_tokens": 1536,
+      "max_price_options": 25,
+      "lora_r": 16,
+      "lora_alpha": 32,
+      "lora_dropout": 0.05
+    }
+  },
+  "verifier": {
+    "path": "cp/avito_price_runs/verify_4984659c3df7",
+    "config_file": "cp/avito_price_runs/verify_4984659c3df7/config.json",
+    "parameters": {
+      "version": "selective-v1",
+      "source_signature": "7421769ffaa946e21d27e54fd6eac01cb5c7ca02db73682c25eee781e6de534e",
+      "confidence": 0.75,
+      "max_tokens": 2048
+    }
+  },
+  "export": {
+    "notebook": "cp/avito_qwen_export_agreement_a100.ipynb",
+    "source_notebook_sha256": "8734a3ac022de530644a0b19188d22185fab5cf64aead771a1624ad444c172a2",
+    "method": "Verifier agreement only",
+    "confidence_threshold": 0.0,
+    "manual_export": true,
+    "statistical_gate_passed": false,
+    "report": "cp/avito_price_runs/verify_4984659c3df7/submission_agreement_report.json"
+  },
+  "environment": {
+    "python": "3.12.3",
+    "python_executable": "/mnt/disk/students/prismarinephantom404/.venvs/student/bin/python",
+    "torch_cuda": "13.2",
+    "hf_hub_cache": "/mnt/disk/students/prismarinephantom404/.cache/huggingface/hub",
+    "hf_model_revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a"
+  }
+}
